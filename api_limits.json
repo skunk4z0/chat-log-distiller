@@ -72,5 +72,59 @@
       "tpm": 100000,
       "priority": 11
     }
+  },
+  "deepseek": {
+    "deepseek-chat": {
+      "rpd": 1440,
+      "rpm": 60,
+      "tpm": 120000,
+      "priority": 12
+    },
+    "deepseek-coder": {
+      "rpd": 1440,
+      "rpm": 60,
+      "tpm": 120000,
+      "priority": 13
+    }
+  },
+  "nvidia-nim": {
+    "meta/llama-3.1-405b-instruct": {
+      "rpd": 1000,
+      "rpm": 30,
+      "tpm": 50000,
+      "priority": 14
+    },
+    "meta/llama-3.1-70b-instruct": {
+      "rpd": 1000,
+      "rpm": 30,
+      "tpm": 50000,
+      "priority": 15
+    },
+    "nvidia/llama-3.1-nemotron-70b-instruct": {
+      "rpd": 1000,
+      "rpm": 30,
+      "tpm": 50000,
+      "priority": 16
+    }
+  },
+  "cloudflare": {
+    "@cf/meta/llama-3.1-70b-instruct": {
+      "rpd": 1000,
+      "rpm": 60,
+      "tpm": 100000,
+      "priority": 17
+    },
+    "@cf/meta/llama-3.1-8b-instruct": {
+      "rpd": 1000,
+      "rpm": 60,
+      "tpm": 100000,
+      "priority": 18
+    },
+    "@cf/deepseek-ai/deepseek-coder-7b-instruct": {
+      "rpd": 1000,
+      "rpm": 60,
+      "tpm": 100000,
+      "priority": 19
+    }
   }
 }

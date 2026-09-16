@@ -1,3 +1,39 @@
 #!/bin/bash
-echo "Starting vibe proxy..."
-# Additional proxy setup logic here
+# start-vibe-proxy - Start LiteLLM Proxy for Continue.dev / Smart Composer
+#
+# Usage: ./start-vibe-proxy
+# Requirements: .env file with API keys set
+
+set -e
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+CONFIG_FILE="$SCRIPT_DIR/continue_proxy_config.yaml"
+
+echo "🚀 Starting Vibe Proxy (LiteLLM)..."
+echo "📁 Config: $CONFIG_FILE"
+
+# Check if config exists
+if [ ! -f "$CONFIG_FILE" ]; then
+    echo "❌ Error: continue_proxy_config.yaml not found"
+    exit 1
+fi
+
+# Check for API keys
+if [ -z "$GEMINI_API_KEY" ] && [ -z "$GOOGLE_API_KEY" ]; then
+    echo "⚠️  Warning: GEMINI_API_KEY not set"
+fi
+
+# Start LiteLLM proxy in background
+litellm --config "$CONFIG_FILE" --port 8000 &
+
+PROXY_PID=$!
+echo "✅ LiteLLM Proxy started (PID: $PROXY_PID)"
+echo "🌐 Endpoint: http://localhost:8000"
+echo "📝 Model: vibe-master-free"
+echo ""
+echo "Press Ctrl+C to stop the proxy"
+
+# Wait for interrupt
+trap "kill $PROXY_PID 2>/dev/null; echo ''; echo '🛑 Proxy stopped'; exit 0" INT TERM
+
+wait $PROXY_PID

@@ -68,6 +68,9 @@ def _get_api_base(provider: str) -> str | None:
         "groq": os.environ.get("GROQ_BASE_URL", "https://api.groq.com/openai/v1"),
         "mistral": os.environ.get("MISTRAL_BASE_URL", "https://api.mistral.ai/v1"),
         "openrouter": os.environ.get("OPENROUTER_BASE_URL", "https://openrouter.ai/api"),
+        "deepseek": os.environ.get("DEEPSEEK_BASE_URL", "https://api.deepseek.com/v1"),
+        "nvidia-nim": os.environ.get("NVIDIA_NIM_BASE_URL", "https://integrate.api.nvidia.com/v1"),
+        "cloudflare": os.environ.get("CLOUDFLARE_WORKERS_AI_BASE_URL", "https://api.cloudflare.com/client/v4"),
     }
     return base_urls.get(provider)
 
@@ -94,21 +97,32 @@ def create_router(
     # Define fallbacks for robust error handling
     # When a model hits rate limit (429), it will try fallback models
     fallbacks = [
-        # Gemini models fallback to Groq -> OpenRouter
-        {"gemini-2.5-flash-lite": ["groq/llama-3.3-70b-versatile", "openrouter/auto"]},
-        {"gemini-2.5-flash": ["groq/llama-3.3-70b-versatile", "openrouter/auto"]},
-        {"gemini-3.1-flash-lite-preview": ["groq/llama-3.3-70b-versatile", "openrouter/auto"]},
-        # Groq models fallback to Gemini -> OpenRouter
-        {"groq/llama-3.1-8b-instant": ["gemini-2.5-flash", "openrouter/auto"]},
-        {"groq/llama-3.3-70b-versatile": ["gemini-2.5-flash", "openrouter/auto"]},
-        {"groq/qwen/qwen3-32b": ["gemini-2.5-flash", "openrouter/auto"]},
-        {"groq/mixtral-8x7b-32768": ["gemini-2.5-flash", "openrouter/auto"]},
-        {"groq/meta-llama/llama-4-scout-17b-16e-instruct": ["gemini-2.5-flash", "openrouter/auto"]},
-        {"groq/openai/gpt-oss-20b": ["gemini-2.5-flash", "openrouter/auto"]},
-        # Mistral fallback to Groq -> OpenRouter
-        {"mistral/mistral-small-latest": ["groq/llama-3.3-70b-versatile", "openrouter/auto"]},
+        # Gemini models fallback to Groq -> DeepSeek -> OpenRouter
+        {"gemini-2.5-flash-lite": ["groq/llama-3.3-70b-versatile", "deepseek/deepseek-chat", "openrouter/auto"]},
+        {"gemini-2.5-flash": ["groq/llama-3.3-70b-versatile", "deepseek/deepseek-chat", "openrouter/auto"]},
+        {"gemini-3.1-flash-lite-preview": ["groq/llama-3.3-70b-versatile", "deepseek/deepseek-chat", "openrouter/auto"]},
+        # Groq models fallback to Gemini -> DeepSeek -> OpenRouter
+        {"groq/llama-3.1-8b-instant": ["gemini-2.5-flash", "deepseek/deepseek-chat", "openrouter/auto"]},
+        {"groq/llama-3.3-70b-versatile": ["gemini-2.5-flash", "deepseek/deepseek-chat", "openrouter/auto"]},
+        {"groq/qwen/qwen3-32b": ["gemini-2.5-flash", "deepseek/deepseek-chat", "openrouter/auto"]},
+        {"groq/mixtral-8x7b-32768": ["gemini-2.5-flash", "deepseek/deepseek-chat", "openrouter/auto"]},
+        {"groq/meta-llama/llama-4-scout-17b-16e-instruct": ["gemini-2.5-flash", "deepseek/deepseek-chat", "openrouter/auto"]},
+        {"groq/openai/gpt-oss-20b": ["gemini-2.5-flash", "deepseek/deepseek-chat", "openrouter/auto"]},
+        # Mistral fallback to Groq -> DeepSeek -> OpenRouter
+        {"mistral/mistral-small-latest": ["groq/llama-3.3-70b-versatile", "deepseek/deepseek-chat", "openrouter/auto"]},
+        # DeepSeek fallbacks
+        {"deepseek/deepseek-chat": ["gemini-2.5-flash", "groq/llama-3.3-70b-versatile", "openrouter/auto"]},
+        {"deepseek/deepseek-coder": ["groq/llama-3.3-70b-versatile", "gemini-2.5-flash", "openrouter/auto"]},
+        # NVIDIA NIM fallbacks
+        {"nvidia-nim/meta/llama-3.1-405b-instruct": ["gemini-2.5-flash", "groq/llama-3.3-70b-versatile", "openrouter/auto"]},
+        {"nvidia-nim/meta/llama-3.1-70b-instruct": ["gemini-2.5-flash", "groq/llama-3.3-70b-versatile", "openrouter/auto"]},
+        {"nvidia-nim/nvidia/llama-3.1-nemotron-70b-instruct": ["gemini-2.5-flash", "groq/llama-3.3-70b-versatile", "openrouter/auto"]},
+        # Cloudflare Workers AI fallbacks
+        {"cloudflare/@cf/meta/llama-3.1-70b-instruct": ["gemini-2.5-flash", "groq/llama-3.3-70b-versatile", "openrouter/auto"]},
+        {"cloudflare/@cf/meta/llama-3.1-8b-instruct": ["gemini-2.5-flash", "groq/llama-3.3-70b-versatile", "openrouter/auto"]},
+        {"cloudflare/@cf/deepseek-ai/deepseek-coder-7b-instruct": ["gemini-2.5-flash", "groq/llama-3.3-70b-versatile", "openrouter/auto"]},
         # OpenRouter as final fallback
-        {"openrouter/auto": ["gemini-2.5-flash", "groq/llama-3.3-70b-versatile"]},
+        {"openrouter/auto": ["gemini-2.5-flash", "groq/llama-3.3-70b-versatile", "deepseek/deepseek-chat"]},
     ]
 
     router = Router(

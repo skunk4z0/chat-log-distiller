@@ -9,8 +9,8 @@ model_list:
     model: "gemini-2.5-flash-lite"
     litellm_params:
       model: "gemini/gemini-2.5-flash-lite"
-      api_key: os.environ["GEMINI_API_KEY"]
-      api_base: os.environ.get("GEMINI_BASE_URL")
+      aapi_key: "os.environ/GEMINI_API_KEY"
+      # api_base は一切書かない（LiteLLMが自動で公式URLを使います）
       tpm_limit: 1000000
       rpm_limit: 15
     priority: 1
@@ -21,8 +21,8 @@ model_list:
     model: "gemini-2.5-flash"
     litellm_params:
       model: "gemini/gemini-2.5-flash"
-      api_key: os.environ["GEMINI_API_KEY"]
-      api_base: os.environ.get("GEMINI_BASE_URL")
+      api_key: "os.environ/GEMINI_API_KEY"
+      # api_base は一切書かない（LiteLLMが自動で公式URLを使います）
       tpm_limit: 1000000
       rpm_limit: 15
     priority: 2
@@ -33,8 +33,8 @@ model_list:
     model: "gemini-3.1-flash-lite-preview"
     litellm_params:
       model: "gemini/gemini-3.1-flash-lite-preview"
-      api_key: os.environ["GEMINI_API_KEY"]
-      api_base: os.environ.get("GEMINI_BASE_URL")
+      api_key: "os.environ/GEMINI_API_KEY"
+      # api_base は一切書かない（LiteLLMが自動で公式URLを使います）
       tpm_limit: 1000000
       rpm_limit: 15
     priority: 3
@@ -45,10 +45,8 @@ model_list:
     model: "llama-3.1-8b-instant"
     litellm_params:
       model: "groq/llama-3.1-8b-instant"
-      api_key: os.environ["GROQ_API_KEY"]
-      api_base: "https://api.groq.com/openai/v1"
-      tpm_limit: 6000
-      rpm_limit: 30
+      api_key: os.environ/GROQ_API_KEY
+      api_base: "https://api.groq.com/openai/v1"    
     priority: 4
 
   # Priority 5: Groq Llama 3.3 70B Versatile
@@ -57,59 +55,39 @@ model_list:
     model: "llama-3.3-70b-versatile"
     litellm_params:
       model: "groq/llama-3.3-70b-versatile"
-      api_key: os.environ["GROQ_API_KEY"]
-      api_base: "https://api.groq.com/openai/v1"
-      tpm_limit: 6000
-      rpm_limit: 30
+      api_key: os.environ/GROQ_API_KEY
+      api_base: "https://api.groq.com/openai/v1" 
     priority: 5
 
-  # Priority 6: Groq Qwen3 32B
-  - model_name: "vibe-master-free"
-    provider: "groq"
-    model: "qwen/qwen3-32b"
-    litellm_params:
-      model: "groq/qwen/qwen3-32b"
-      api_key: os.environ["GROQ_API_KEY"]
-      api_base: "https://api.groq.com/openai/v1"
-      tpm_limit: 6000
-      rpm_limit: 30
-    priority: 6
+#  # Priority 6: Groq Qwen3 32B
+#   - model_name: "vibe-master-free"
+#     provider: "groq"
+#     model: "qwen/qwen3-32b"
+#     litellm_params:
+#       model: "groq/qwen/qwen3-32b"
+#       api_key: os.environ/GROQ_API_KEY
+#       api_base: "https://api.groq.com/openai/v1"  
+#     priority: 6
 
-  # Priority 7: Groq Mixtral 8x7B
-  - model_name: "vibe-master-free"
-    provider: "groq"
-    model: "mixtral-8x7b-32768"
-    litellm_params:
-      model: "groq/mixtral-8x7b-32768"
-      api_key: os.environ["GROQ_API_KEY"]
-      api_base: "https://api.groq.com/openai/v1"
-      tpm_limit: 5000
-      rpm_limit: 30
-    priority: 7
+#   # Priority 8: Groq Llama 4 Scout 17B
+#   - model_name: "vibe-master-free"
+#     provider: "groq"
+#     model: "meta-llama/llama-4-scout-17b-16e-instruct"
+#     litellm_params:
+#       model: "groq/meta-llama/llama-4-scout-17b-16e-instruct"
+#       api_key: os.environ/GROQ_API_KEY
+#       api_base: "https://api.groq.com/openai/v1"   
+#     priority: 8
 
-  # Priority 8: Groq Llama 4 Scout 17B
-  - model_name: "vibe-master-free"
-    provider: "groq"
-    model: "meta-llama/llama-4-scout-17b-16e-instruct"
-    litellm_params:
-      model: "groq/meta-llama/llama-4-scout-17b-16e-instruct"
-      api_key: os.environ["GROQ_API_KEY"]
-      api_base: "https://api.groq.com/openai/v1"
-      tpm_limit: 30000
-      rpm_limit: 30
-    priority: 8
-
-  # Priority 9: Groq GPT-OSS 20B
-  - model_name: "vibe-master-free"
-    provider: "groq"
-    model: "openai/gpt-oss-20b"
-    litellm_params:
-      model: "groq/openai/gpt-oss-20b"
-      api_key: os.environ["GROQ_API_KEY"]
-      api_base: "https://api.groq.com/openai/v1"
-      tpm_limit: 6000
-      rpm_limit: 30
-    priority: 9
+#   # Priority 9: Groq GPT-OSS 20B
+#   - model_name: "vibe-master-free"
+#     provider: "groq"
+#     model: "openai/gpt-oss-20b"
+#     litellm_params:
+#       model: "groq/openai/gpt-oss-20b"
+#       api_key: os.environ/GROQ_API_KEY
+#       api_base: "https://api.groq.com/openai/v1"     
+#     priority: 9
 
   # Priority 10: Mistral Small
   - model_name: "vibe-master-free"
@@ -117,10 +95,8 @@ model_list:
     model: "mistral-small-latest"
     litellm_params:
       model: "mistral/mistral-small-latest"
-      api_key: os.environ["MISTRAL_API_KEY"]
-      api_base: "https://api.mistral.ai/v1"
-      tpm_limit: 50000
-      rpm_limit: 1
+      api_key: os.environ/MISTRAL_API_KEY
+      api_base: "https://api.mistral.ai/v1"      # tpm_limit と rpm_limit を削除しました
     priority: 10
 
   # Priority 11: OpenRouter Auto (fallback)
@@ -129,22 +105,113 @@ model_list:
     model: "auto"
     litellm_params:
       model: "openrouter/auto"
-      api_key: os.environ["OPENROUTER_API_KEY"]
+      api_key: os.environ/OPENROUTER_API_KEY
       api_base: "https://openrouter.ai/api"
       tpm_limit: 100000
       rpm_limit: 20
     priority: 11
 
+  # Priority 12: DeepSeek Chat — DISABLED (Insufficient Balance / 402)
+  # - model_name: "vibe-master-free"
+  #   provider: "deepseek"
+  #   model: "deepseek-chat"
+  #   litellm_params:
+  #     model: "deepseek/deepseek-chat"
+  #     api_key: os.environ/DEEPSEEK_API_KEY
+  #     api_base: "https://api.deepseek.com/v1"
+  #     tpm_limit: 120000
+  #     rpm_limit: 60
+  #   priority: 12
+
+  # Priority 13: DeepSeek Coder
+  - model_name: "vibe-master-free"
+    provider: "deepseek"
+    model: "deepseek-coder"
+    litellm_params:
+      model: "deepseek/deepseek-coder"
+      api_key: os.environ/DEEPSEEK_API_KEY
+      api_base: "https://api.deepseek.com/v1"
+      tpm_limit: 120000
+      rpm_limit: 60
+    priority: 13
+
+  # Priority 14: NVIDIA NIM Llama 3.1 405B
+  - model_name: "vibe-master-free"
+    provider: "nvidia-nim"
+    model: "meta/llama-3.1-405b-instruct"
+    litellm_params:
+      model: "nvidia_nim/meta/llama-3.1-405b-instruct"
+      api_key: os.environ/NVIDIA_NIM_API_KEY
+      api_base: "https://integrate.api.nvidia.com/v1"
+      tpm_limit: 50000
+      rpm_limit: 30
+    priority: 14
+
+  # Priority 15: NVIDIA NIM Llama 3.1 70B
+  - model_name: "vibe-master-free"
+    provider: "nvidia-nim"
+    model: "meta/llama-3.1-70b-instruct"
+    litellm_params:
+      model: "nvidia_nim/meta/llama-3.1-70b-instruct"
+      api_key: os.environ/NVIDIA_NIM_API_KEY
+      api_base: "https://integrate.api.nvidia.com/v1"
+      tpm_limit: 50000
+      rpm_limit: 30
+    priority: 15
+
+  # Priority 16: NVIDIA NIM Nemotron
+  - model_name: "vibe-master-free"
+    provider: "nvidia-nim"
+    model: "nvidia/llama-3.1-nemotron-70b-instruct"
+    litellm_params:
+      model: "nvidia_nim/nvidia/llama-3.1-nemotron-70b-instruct"
+      api_key: os.environ/NVIDIA_NIM_API_KEY
+      api_base: "https://integrate.api.nvidia.com/v1"
+      tpm_limit: 50000
+      rpm_limit: 30
+    priority: 16
+
+  # Priority 17: Cloudflare Llama 3.1 70B
+  - model_name: "vibe-master-free"
+    provider: "cloudflare"
+    model: "@cf/meta/llama-3.1-70b-instruct"
+    litellm_params:
+      model: "cloudflare/@cf/meta/llama-3.1-70b-instruct"
+      api_key: os.environ/CLOUDFLARE_API_KEY
+      # CLOUDFLARE_ACCOUNT_ID env is used by LiteLLM
+      tpm_limit: 100000
+      rpm_limit: 60
+    priority: 17
+
+  # Priority 18: Cloudflare Llama 3.1 8B
+  - model_name: "vibe-master-free"
+    provider: "cloudflare"
+    model: "@cf/meta/llama-3.1-8b-instruct"
+    litellm_params:
+      model: "cloudflare/@cf/meta/llama-3.1-8b-instruct"
+      api_key: os.environ/CLOUDFLARE_API_KEY
+      tpm_limit: 100000
+      rpm_limit: 60
+    priority: 18
+
+  # Priority 19: Cloudflare DeepSeek Coder
+  - model_name: "vibe-master-free"
+    provider: "cloudflare"
+    model: "@cf/deepseek-ai/deepseek-coder-7b-instruct"
+    litellm_params:
+      model: "cloudflare/@cf/deepseek-ai/deepseek-coder-7b-instruct"
+      api_key: os.environ/CLOUDFLARE_API_KEY
+      tpm_limit: 100000
+      rpm_limit: 60
+    priority: 19
+
 # Router settings
 router_settings:
-  routing_strategy: "priority-based-routing"
+  routing_strategy: "simple-shuffle"
   num_retries: 3
   timeout: 60
   allowed_fails: 5
-  retry_on:
-    - "rate_limit_error"
-    - "timeout_error"
-
+  
 # LiteLLM Proxy server settings
 litellm_settings:
   drop_params: true
