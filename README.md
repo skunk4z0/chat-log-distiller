@@ -65,6 +65,15 @@ python scripts/selftest_fixtures.py
 | `scripts/`   | Python                       |
 | `docs/`      | 仕様・タスク                 |
 
+## Continue 用 LiteLLM Proxy マニュアル
+
+詳細な運用手順は [docs/10_Specs/continue_litellm_proxy_manual.md](docs/10_Specs/continue_litellm_proxy_manual.md) を参照してください。
+
+- プロキシ起動方法
+- Continue からの接続方法
+- 環境変数の設定
+- ルーティング仕様とトラブルシューティング
+
 ## トラブルシューティング
 
 ### `ImportError: cannot import name 'genai' from 'google'`

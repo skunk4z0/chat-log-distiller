@@ -1,50 +1,130 @@
 {
   "gemini": {
-    "gemini-2.5-flash": {
-      "rpd": 1500,
-      "rpm": 15,
-      "tpm": 1000000
-    },
     "gemini-2.5-flash-lite": {
-      "rpd": 1500,
+      "rpd": 1000,
       "rpm": 15,
-      "tpm": 1000000
+      "tpm": 1000000,
+      "priority": 1
     },
-    "gemini-2.0-flash": {
-      "rpd": 1500,
+    "gemini-2.5-flash": {
+      "rpd": 1000,
       "rpm": 15,
-      "tpm": 1000000
-    }
-  },
-  "openrouter": {
-    "google/gemini-2.5-flash-lite": {
-      "rpd": 100000,
-      "rpm": 200,
-      "tpm": 2000000
+      "tpm": 1000000,
+      "priority": 2
     },
-    "google/gemini-2.5-flash": {
-      "rpd": 100000,
-      "rpm": 200,
-      "tpm": 2000000
+    "gemini-3.1-flash-lite-preview": {
+      "rpd": 250,
+      "rpm": 15,
+      "tpm": 1000000,
+      "priority": 3
     }
   },
   "groq": {
-    "llama-3.3-70b-versatile": {
-      "rpd": 14400,
-      "rpm": 30,
-      "tpm": 6000
-    },
     "llama-3.1-8b-instant": {
       "rpd": 14400,
       "rpm": 30,
-      "tpm": 18000
+      "tpm": 6000,
+      "priority": 4
+    },
+    "llama-3.3-70b-versatile": {
+      "rpd": 14400,
+      "rpm": 30,
+      "tpm": 6000,
+      "priority": 5
+    },
+    "qwen/qwen3-32b": {
+      "rpd": 14400,
+      "rpm": 30,
+      "tpm": 6000,
+      "priority": 6
+    },
+    "mixtral-8x7b-32768": {
+      "rpd": 14400,
+      "rpm": 30,
+      "tpm": 5000,
+      "priority": 7
+    },
+    "meta-llama/llama-4-scout-17b-16e-instruct": {
+      "rpd": 14400,
+      "rpm": 30,
+      "tpm": 30000,
+      "priority": 8
+    },
+    "openai/gpt-oss-20b": {
+      "rpd": 14400,
+      "rpm": 30,
+      "tpm": 6000,
+      "priority": 9
     }
   },
   "mistral": {
-    "mistral-large-latest": {
-      "rpd": 100000,
+    "mistral-small-latest": {
+      "rpd": 1440,
+      "rpm": 1,
+      "tpm": 50000,
+      "priority": 10
+    }
+  },
+  "openrouter": {
+    "auto": {
+      "rpd": 50,
+      "rpm": 20,
+      "tpm": 100000,
+      "priority": 11
+    }
+  },
+  "deepseek": {
+    "deepseek-chat": {
+      "rpd": 1440,
       "rpm": 60,
-      "tpm": 2000000
+      "tpm": 120000,
+      "priority": 12
+    },
+    "deepseek-coder": {
+      "rpd": 1440,
+      "rpm": 60,
+      "tpm": 120000,
+      "priority": 13
+    }
+  },
+  "nvidia-nim": {
+    "meta/llama-3.1-405b-instruct": {
+      "rpd": 1000,
+      "rpm": 30,
+      "tpm": 50000,
+      "priority": 14
+    },
+    "meta/llama-3.1-70b-instruct": {
+      "rpd": 1000,
+      "rpm": 30,
+      "tpm": 50000,
+      "priority": 15
+    },
+    "nvidia/llama-3.1-nemotron-70b-instruct": {
+      "rpd": 1000,
+      "rpm": 30,
+      "tpm": 50000,
+      "priority": 16
+    }
+  },
+  "cloudflare": {
+    "@cf/meta/llama-3.1-70b-instruct": {
+      "rpd": 1000,
+      "rpm": 60,
+      "tpm": 100000,
+      "priority": 17
+    },
+    "@cf/meta/llama-3.1-8b-instruct": {
+      "rpd": 1000,
+      "rpm": 60,
+      "tpm": 100000,
+      "priority": 18
+    },
+    "@cf/deepseek-ai/deepseek-coder-7b-instruct": {
+      "rpd": 1000,
+      "rpm": 60,
+      "tpm": 100000,
+      "priority": 19
     }
   }
 }
