@@ -1,3 +1,9 @@
+<!-- BEGIN agent-rules COMMON -->
+> 共通ルールの正本: GitHub skunk4z0/agent-rules（ローカル: ~/Dev/agent-rules）
+> 絶対禁止: Google Places API / 有料APIの無断実行 / force push・reset --hard / 秘密情報のコミット
+> このファイルは repo 固有の事実のみ。共通ルールを緩める方向には上書きしない
+<!-- END agent-rules COMMON -->
+
 # AGENTS.md
 
 本リポジトリ（`chat-log-distiller`）で opencode / AI エージェントが作業する際のルールです。
