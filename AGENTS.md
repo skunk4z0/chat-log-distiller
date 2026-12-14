@@ -16,24 +16,16 @@
 - Python / Node コマンドは **WSL 内**で実行する。Windows シェルから UNC パス経由で実行しない。
 - 秘密情報（`.env`、APIキー）はコミットしない。
 
-## WSL 移行メモ（2026-09-17・要修正）
+## WSL 移行メモ（2026-09-17・要修正 / 2026-12-14 に再検証）
 
-移行前は Windows ネイティブ前提のため、WSL では以下が動作しない。**再開時は要修正。**
+移行前は Windows ネイティブ前提のため、WSL では以下が動作しない。**2026-12-14 に再検証し、4件とも未解消**。
+この repo で作業を始めたら、まずここを直す（推測で「直っている」と書かない）。
 
-1. **`.venv` が Windows ネイティブのまま（最重要）**
-   - `pyvenv.cfg`: `home = C:\Users\daiya\AppData\Local\Programs\Python\Python313` / `command = C:\Dev\chat-log-distiller\.venv`
-   - 構造が `Lib/` + `Scripts/*.exe` で、`.venv/bin/python` が存在しない。`.venv/Scripts/python.exe` は `PE32+ executable for MS Windows`。
-   - 対応: `.venv` を削除し WSL で再作成する（例: `uv venv --python 3.13 .venv && uv pip install -r requirements.txt`）。
-2. **`.env` の Vault パスが Windows 形式**
-   - `.env:34` `OBSIDIAN_VAULT_PATH=C:/Users/daiya/Documents/Obsidian_Vault`
-   - 対応: `/mnt/c/Users/daiya/Documents/Obsidian_Vault` に変更（Vault は Windows 側にあり Obsidian 本体も Windows で動くため `/mnt/c` が正しい）。
-3. **`scripts/import_and_run.py` の既定 raw ディレクトリが Windows 形式**
-   - `scripts/import_and_run.py:28` `DEFAULT_RAW_DIR = Path(r"C:\Users\daiya\Documents\Obsidian_Vault\300_Resources\AI_Logs\01_Raw")`
-   - 対応: `/mnt/c/Users/daiya/Documents/Obsidian_Vault/300_Resources/AI_Logs/01_Raw` に変更。
-   - 実測（2026-09-17）: `300_Resources/AI_Logs/` は存在するが `01_Raw/` は現存しない。既定実行は失敗するため、入力先の確認も必要。
-4. **`start-vibe-proxy.ps1` は PowerShell 専用**
-   - ただし拡張子なしの `start-vibe-proxy` は bash スクリプトで、`litellm` を PATH から呼ぶため WSL で使える（要 `.venv` 再作成）。
-   - 対応: `.venv` 再作成後 `./start-vibe-proxy` で起動確認。`.ps1` は Windows 専用として残置。
+1. **`.venv` が Windows ネイティブのまま（最重要）** — `.venv/bin/python` が無く `Lib/` と `Scripts/*.exe` 構成。`rm -rf .venv && uv venv --python 3.13 .venv && uv pip install -r requirements.txt` で作り直す
+2. **`.env:34` の `OBSIDIAN_VAULT_PATH` が Windows 形式** — `/mnt/c/Users/daiya/Documents/Obsidian_Vault` に変える
+3. **`scripts/import_and_run.py:28` の `DEFAULT_RAW_DIR` が Windows 形式** — `/mnt/c/...` に変える
+4. **入力先 `300_Resources/AI_Logs/01_Raw/` が存在しない**（2026-12-14 時点も無し）— 入力先を決めてから実行する
+5. `start-vibe-proxy.ps1` は Windows 専用。拡張子なしの `start-vibe-proxy`（bash）は .venv 再作成後に使える
 
 ## 参照
 
